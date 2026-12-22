@@ -31,7 +31,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: .cosense-cache
-          key: cosense-cache-${{ github.ref }}
+          key: cosense-cache-${{ github.run_id }}
           restore-keys: |
             cosense-cache-
 
