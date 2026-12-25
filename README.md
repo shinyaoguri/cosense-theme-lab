@@ -21,6 +21,16 @@ A research-lab website from a public [Cosense](https://scrapbox.io) project. Mem
 - **読み物系** — ホバー目次・コードのコピーボタン・内部リンクのプレビューカード・関連ページ（2-hop）。
 - 本文は Shiki シンタックスハイライト・YouTube/Vimeo/Spotify 埋め込み・数式（KaTeX）・ネストリスト・引用に対応。
 
+## 異常の通知
+
+定時ビルドは、公開の前に `cosense-site doctor` でサイトを検査します。公開 0 件やナビの参照切れのような壊れた状態なら公開を止め、サイトは前回の内容のまま残ります。
+
+問題（公開は止めない警告も含む）が見つかると、**自分のリポジトリに `site-health` ラベルの Issue** が立ち、GitHub からメールが届きます（追加の設定は要りません）。Issue には何が起きたかと直し方が書かれています。直したあとは、次の定時ビルド（または手動の Run workflow）で自動的に閉じます。
+
+- 通知を受け取るには、Issues が有効になっている必要があります（Settings → General → Features → Issues。既定で有効）。
+- 通知が要らない場合は `.github/workflows/build.yml` の `notify` job を削除してください。
+- **以前にこのテンプレートから作ったリポジトリ**には自動では入りません。[既存のリポジトリで有効にする手順](https://github.com/shinyaoguri/cosense-site-kit/blob/main/docs/guide/deploy.md#既存のリポジトリで有効にする)に沿って `build.yml` を直してください。
+
 ## テーマをカスタムする
 
 見た目と構造は `theme/` にあります（fork して所有しているので直接編集可）:
